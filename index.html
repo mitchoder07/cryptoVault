@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVault – Message Encryptor | Yusuf A.O</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-icon">🔐</div>
+            <div>
+                <h1>CryptoVault</h1>
+                <p class="subtitle">Secure Message Encryptor — AES‑256‑GCM</p>
+            </div>
+        </header>
+
+        <!-- Tab Toggle -->
+        <div class="tab-container">
+            <button class="tab active" data-tab="encrypt">🔒 Encrypt</button>
+            <button class="tab" data-tab="decrypt">🔓 Decrypt</button>
+        </div>
+
+        <!-- Encrypt Panel -->
+        <div class="panel active" id="encryptPanel">
+            <div class="field">
+                <label for="encryptKey">Secret Key</label>
+                <div class="input-row">
+                    <input type="text" id="encryptKey" placeholder="Enter a secret key or generate one..." autocomplete="off">
+                    <button class="btn-secondary" id="generateKeyBtn">⚡ Generate</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="plainMessage">Your Message</label>
+                <textarea id="plainMessage" rows="4" placeholder="Type the message you want to encrypt..."></textarea>
+            </div>
+
+            <button class="btn-primary" id="encryptBtn">🔒 Encrypt Message</button>
+
+            <div class="field" id="encryptResultBox" style="display: none;">
+                <label for="encryptedOutput">Encrypted Message <span class="label-hint">(Share this with the recipient)</span></label>
+                <div class="output-row">
+                    <textarea id="encryptedOutput" rows="3" readonly></textarea>
+                    <button class="btn-icon" id="copyEncryptedBtn" title="Copy encrypted message">📋</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decrypt Panel -->
+        <div class="panel" id="decryptPanel">
+            <div class="field">
+                <label for="decryptKey">Secret Key</label>
+                <input type="text" id="decryptKey" placeholder="Enter the secret key used to encrypt..." autocomplete="off">
+            </div>
+
+            <div class="field">
+                <label for="encryptedInput">Encrypted Message</label>
+                <textarea id="encryptedInput" rows="4" placeholder="Paste the encrypted message here..."></textarea>
+            </div>
+
+            <button class="btn-primary" id="decryptBtn">🔓 Decrypt Message</button>
+
+            <div class="field" id="decryptResultBox" style="display: none;">
+                <label for="decryptedOutput">Decrypted Message</label>
+                <textarea id="decryptedOutput" rows="3" readonly></textarea>
+            </div>
+
+            <div class="error-box" id="decryptError" style="display: none;"></div>
+        </div>
+
+        <!-- Info Footer -->
+        <footer class="app-footer">
+            <p>🔐 All encryption happens locally in your browser. No data is ever sent anywhere.</p>
+        </footer>
+    </div>
+
+    <a href="https://upin-portfolio.vercel.app/" class="back-link">← Back to Portfolio</a>
+
+    <script src="script.js"></script>
+</body>
+</html>

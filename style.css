@@ -1,0 +1,278 @@
+/* ========== RESET & BASE ========== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+/* ========== APP CONTAINER ========== */
+.app-container {
+    width: 100%;
+    max-width: 560px;
+    background: #1e293b;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+/* ========== HEADER ========== */
+.app-header {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    font-size: 2.2rem;
+    background: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+}
+
+.app-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.1rem;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #bfdbfe;
+    opacity: 0.9;
+}
+
+/* ========== TABS ========== */
+.tab-container {
+    display: flex;
+    background: #0f172a;
+    border-bottom: 1px solid #334155;
+}
+
+.tab {
+    flex: 1;
+    padding: 0.9rem 1rem;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+}
+
+.tab.active {
+    color: #60a5fa;
+    border-bottom-color: #3b82f6;
+    background: #1e293b;
+}
+
+.tab:hover:not(.active) {
+    color: #cbd5e1;
+}
+
+/* ========== PANELS ========== */
+.panel {
+    display: none;
+    padding: 1.8rem 2rem;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.panel.active {
+    display: flex;
+}
+
+/* ========== FIELDS ========== */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.field label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+.label-hint {
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    font-family: 'Courier New', monospace;
+    outline: none;
+    transition: border 0.2s;
+    resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+    border-color: #3b82f6;
+}
+
+.field textarea[readonly] {
+    background: #0a0f1a;
+    color: #fbbf24;
+}
+
+/* ========== INPUT ROW ========== */
+.input-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.input-row input {
+    flex: 1;
+}
+
+/* ========== OUTPUT ROW ========== */
+.output-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+}
+
+.output-row textarea {
+    flex: 1;
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+    width: 100%;
+    padding: 0.85rem;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background: #2563eb;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+    padding: 0.8rem 1.2rem;
+    background: #334155;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #475569;
+}
+
+.btn-icon {
+    background: #334155;
+    border: 1px solid #475569;
+    color: #e2e8f0;
+    padding: 0.8rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-icon:hover {
+    background: #475569;
+}
+
+/* ========== ERROR BOX ========== */
+.error-box {
+    background: #450a0a;
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+/* ========== FOOTER ========== */
+.app-footer {
+    padding: 1rem 2rem;
+    border-top: 1px solid #334155;
+    text-align: center;
+}
+
+.app-footer p {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* ========== BACK LINK ========== */
+.back-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: #60a5fa;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: #93c5fd;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 500px) {
+    body {
+        padding: 0;
+    }
+    .app-container {
+        border-radius: 0;
+        min-height: 100vh;
+    }
+    .panel {
+        padding: 1.2rem 1rem;
+    }
+}
